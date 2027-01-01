@@ -24,7 +24,7 @@ const DEFAULT_DOCTOR_PROFILE = {
 };
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCLvp8AKvnZ9GsB9L_MtL-XRnEuPNFKjQk",
+  apiKey: "AIzaSyDC5HzSvTeI_-Z1QJ3wTgPalueE7Lh457A",
   authDomain: "vet-telemed-3e260.firebaseapp.com",
   projectId: "vet-telemed-3e260",
   storageBucket: "vet-telemed-3e260.firebasestorage.app",
