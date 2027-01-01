@@ -2,6 +2,10 @@
 
 A Firebase-backed veterinary telemedicine web application with separate patient (`index.html`) and practitioner (`admin.html`) interfaces, live clinic profile synchronization, manual multi-field prescriptions, and A4 PDF export.
 
+## Live Demo
+- **Patient Portal:** https://turjo-2002.github.io/Smart-Animal-Care/
+- **Admin Dashboard:** https://turjo-2002.github.io/Smart-Animal-Care/admin.html
+
 ## Features
 - Google Authentication with popup/redirect fallback and separate `userApp` / `adminApp` Firebase instances
 - Patient case submission with separate Age and Weight fields, compressed photo upload, and voice notes
@@ -17,3 +21,6 @@ A Firebase-backed veterinary telemedicine web application with separate patient 
 
 ## Disclaimer
 This project is a telehealth workflow application and is not a substitute for in-person emergency veterinary care.
+
+## Author
+- **Turjo Mondal (Turjo Anto)** — GitHub: [@Turjo-2002](https://github.com/Turjo-2002) · LinkedIn: [turjo-anto-a854a1393](https://www.linkedin.com/in/turjo-anto-a854a1393/)
