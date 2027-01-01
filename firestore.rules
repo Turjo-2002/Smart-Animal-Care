@@ -1,0 +1,171 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isDoctor() {
+      return isSignedIn() &&
+        request.auth.token.email in [
+          "mdasfiqurrahmanrafi@gmail.com"
+        ];
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isValidImageDataUrl(val, maxLen) {
+      return val == null
+        || val == ""
+        || (
+          val is string
+          && val.size() <= maxLen
+          && val.matches("^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$")
+        );
+    }
+
+    function isValidAudioDataUrl(val, maxLen) {
+      return val == null
+        || (
+          val is string
+          && val.size() <= maxLen
+          && val.matches("^data:audio/(webm|ogg|mp4|mpeg|wav)(;[^;,]+)?;base64,[A-Za-z0-9+/=]+$")
+        );
+    }
+
+    function isValidPatientProfile(data) {
+      return data.keys().hasOnly(["name", "phone", "area", "photoDataUrl", "email", "updatedAt"])
+        && isValidOptionalString(data.get("name", ""), 120)
+        && isValidOptionalString(data.get("phone", ""), 40)
+        && isValidOptionalString(data.get("area", ""), 200)
+        && isValidOptionalString(data.get("email", ""), 160)
+        && isValidImageDataUrl(data.get("photoDataUrl", ""), 350000);
+    }
+
+    function isValidDoctorProfile(data) {
+      return data.keys().hasOnly([
+          "name", "qualification", "clinicName", "phone",
+          "address", "satThuHours", "friHours", "signature",
+          "photoDataUrl", "updatedAt"
+        ])
+        && isValidString(data.name, 2, 120)
+        && isValidString(data.qualification, 2, 120)
+        && isValidString(data.clinicName, 2, 160)
+        && isValidString(data.phone, 5, 40)
+        && isValidString(data.address, 3, 240)
+        && isValidOptionalString(data.get("satThuHours", ""), 120)
+        && isValidOptionalString(data.get("friHours", ""), 120)
+        && isValidOptionalString(data.get("signature", ""), 100)
+        && isValidImageDataUrl(data.get("photoDataUrl", ""), 420000);
+    }
+
+    function isValidNewCase(data) {
+      return data.keys().hasOnly([
+          "caseId", "patientUid", "patientEmail", "patientName",
+          "patientPhone", "patientArea", "petName", "petType",
+          "petAge", "petWeight", "petMeta", "urgency",
+          "problemText", "photoDataUrl", "voiceDataUrl",
+          "status", "prescription", "messages", "hiddenBy", "createdAt"
+        ])
+        && data.patientUid == request.auth.uid
+        && data.patientEmail == request.auth.token.email
+        && data.status == "pending"
+        && data.prescription == null
+        && data.urgency in ["normal", "urgent", "emergency"]
+        && isValidString(data.caseId, 4, 30)
+        && isValidOptionalString(data.get("patientName", ""), 120)
+        && isValidOptionalString(data.get("patientPhone", ""), 40)
+        && isValidOptionalString(data.get("patientArea", ""), 200)
+        && isValidString(data.petName, 1, 100)
+        && isValidString(data.petType, 1, 60)
+        && isValidOptionalString(data.get("petAge", ""), 40)
+        && isValidOptionalString(data.get("petWeight", ""), 40)
+        && isValidOptionalString(data.get("petMeta", ""), 120)
+        && isValidString(data.problemText, 3, 3000)
+        && isValidImageDataUrl(data.photoDataUrl, 550000)
+        && isValidAudioDataUrl(data.voiceDataUrl, 340000)
+        && data.messages is list
+        && data.messages.size() == 0
+        && data.hiddenBy is list
+        && data.hiddenBy.size() == 0;
+    }
+
+    function isValidPatientCaseUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return resource.data.patientUid == request.auth.uid
+        && changed.hasOnly(["messages", "hiddenBy"])
+        && request.resource.data.messages is list
+        && request.resource.data.messages.size() <= 100
+        && request.resource.data.messages.size() >= resource.data.messages.size()
+        && request.resource.data.hiddenBy is list
+        && request.resource.data.hiddenBy.size() <= 10;
+    }
+
+    function isValidPrescriptionMap(rx) {
+      return rx is map
+        && rx.keys().hasOnly([
+          "clinicName", "patientName", "age", "weight", "animal",
+          "chiefComplaints", "diagnosis", "items", "advice",
+          "followUpDate", "signature", "updatedAt"
+        ])
+        && isValidOptionalString(rx.get("clinicName", ""), 160)
+        && isValidString(rx.patientName, 1, 120)
+        && isValidOptionalString(rx.get("age", ""), 40)
+        && isValidOptionalString(rx.get("weight", ""), 40)
+        && isValidString(rx.animal, 1, 60)
+        && isValidOptionalString(rx.get("chiefComplaints", ""), 2000)
+        && isValidString(rx.diagnosis, 1, 1000)
+        && rx.items is list
+        && rx.items.size() <= 15
+        && isValidOptionalString(rx.get("advice", ""), 2000)
+        && isValidOptionalString(rx.get("followUpDate", ""), 40)
+        && isValidOptionalString(rx.get("signature", ""), 100)
+        && isValidOptionalString(rx.get("updatedAt", ""), 40);
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && isValidPatientProfile(request.resource.data);
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /clinic/{docId} {
+      allow read: if true;
+      allow create, update: if isDoctor()
+        && docId == "doctorProfile"
+        && isValidDoctorProfile(request.resource.data);
+      allow delete: if isDoctor() && docId == "doctorProfile";
+    }
+
+    match /cases/{caseId} {
+      allow read: if isDoctor()
+        || (isSignedIn() && resource.data.patientUid == request.auth.uid);
+
+      allow create: if isSignedIn() && isValidNewCase(request.resource.data);
+
+      allow update: if (
+        isDoctor()
+        && request.resource.data.status in ["pending", "prescribed", "closed"]
+        && (
+          !("prescription" in request.resource.data)
+          || request.resource.data.prescription == null
+          || isValidPrescriptionMap(request.resource.data.prescription)
+        )
+        && request.resource.data.messages is list
+        && request.resource.data.messages.size() <= 150
+      ) || (
+        isSignedIn() && isValidPatientCaseUpdate()
+      );
+
+      allow delete: if isDoctor();
+    }
+  }
+}
