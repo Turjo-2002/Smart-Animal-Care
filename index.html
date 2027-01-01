@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asfiqur Rahman — Smart Animal Care & Healthcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="bg-slideshow" aria-hidden="true">
+    <img class="bg-slide bg-slide-a" alt="" />
+    <img class="bg-slide bg-slide-b" alt="" />
+    <div class="bg-scrim"></div>
+  </div>
+
+  <div id="sideDrawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sideDrawer" class="side-drawer hidden" aria-label="Features Menu">
+    <div class="drawer-head">
+      <div>
+        <strong>Feature Menu</strong>
+        <div class="muted">Patient &amp; treatment options</div>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="btn btn-icon" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="drawer-list">
+      <button type="button" class="drawer-item active" data-tab="submit">Submit New Case</button>
+      <button type="button" class="drawer-item" data-tab="cases">My Cases</button>
+      <button type="button" class="drawer-item" data-tab="prescriptions">Prescriptions &amp; PDF</button>
+      <button type="button" class="drawer-item" data-tab="doctor">Doctor Details</button>
+      <button type="button" id="drawerProfileBtn" class="drawer-item">My Profile</button>
+      <button type="button" id="drawerTreatmentBtn" class="drawer-item">Quick Treatment Form</button>
+      <button type="button" id="drawerDlsBtn" class="drawer-item">DLS Notice Board</button>
+    </div>
+
+    <div class="drawer-schedule">
+      <strong>Consultation Hours</strong>
+      <small id="drawerSatThu">Sat–Thu: 9 AM–1 PM, 4 PM–9 PM</small>
+      <small id="drawerFri">Fri: 3 PM–8 PM</small>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button id="menuToggleBtn" type="button" class="btn btn-icon burger-btn" aria-label="Open menu">☰</button>
+      <div id="userBrandLogo" class="brand-logo">🐾</div>
+      <div>
+        <h1 class="brand">ASFIQUR RAHMAN</h1>
+        <p class="subtitle">PARA VETERINARIAN · ANIMAL CARE</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#services" class="nav-link">Our Services</a>
+      <a href="#gallery" class="nav-link">Animals</a>
+      <a href="#contact" class="nav-link">Contact Us</a>
+    </nav>
+    <div class="auth-area">
+      <button id="themeToggle" type="button" class="btn btn-icon" title="Toggle theme">🌙</button>
+      <button id="loginBtn" type="button" class="btn btn-primary">Sign in with Google</button>
+      <div id="userBadge" class="user-badge hidden">
+        <button id="profileBtn" type="button" class="profile-chip" title="Edit profile">
+          <img id="navAvatarImg" class="nav-avatar hidden" alt="Profile photo" />
+          <span id="rolePill" class="role-pill"></span>
+          <span id="userLabel" class="user-email"></span>
+        </button>
+        <button id="logoutBtn" type="button" class="btn btn-secondary">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="landingView">
+      <section class="hero-forest">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <span class="hero-badge">Animal Care &amp; Veterinary Telemedicine</span>
+            <h2>Healthy Animals,<br /><span>A Better Tomorrow.</span></h2>
+            <p>Trusted digital support for animal health, nutrition, care, and disease prevention across cattle, dogs,
+              cats, small ruminants, and birds.</p>
+            <div class="hero-actions">
+              <a href="#services" class="btn btn-mint">Our Services</a>
+              <button id="heroLoginBtn" type="button" class="btn btn-outline-light">Submit a Case</button>
+              <button id="landingDoctorBtn" type="button" class="btn btn-outline-light">Doctor Details</button>
+            </div>
+          </div>
+          <div class="hero-collage">
+            <img
+              src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+              alt="Veterinarian caring for dog" class="collage-main" />
+            <div class="collage-float float-top">
+              <img
+                src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&amp;fit=crop&w=400&amp;q=80"
+                alt="Healthy cattle" />
+              <span>Livestock</span>
+            </div>
+            <div class="collage-float float-bottom">
+              <img
+                src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&amp;fit=crop&w=400&amp;q=80"
+                alt="Companion cat" />
+              <span>Companion Pets</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-block" style="padding-top: 24px;">
+        <div class="schedule-card">
+          <div>
+            <span class="schedule-tag">Doctor Consultation Schedule</span>
+            <h3>Clinic &amp; Telemedicine Hours</h3>
+            <p class="muted">Submit cases, photos, and voice notes anytime; reviews and prescriptions are issued during
+              scheduled hours.</p>
+          </div>
+          <div class="schedule-grid">
+            <div class="schedule-slot">
+              <strong>Saturday – Thursday</strong>
+              <span id="landingSatThu">9 AM–1 PM, 4 PM–9 PM</span>
+            </div>
+            <div class="schedule-slot">
+              <strong>Friday</strong>
+              <span id="landingFri">3 PM–8 PM</span>
+              <small class="muted">Emergency cases prioritized</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="container section-block">
+        <div class="section-head">
+          <h2>Welcome to Animal Healthcare</h2>
+          <p>Open Treatment to submit symptoms, photos, and voice notes; other cards open curated search resources.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card srv-green clickable-card" data-service="treatment" role="button" tabindex="0">
+            <div class="srv-icon">💚</div>
+            <h3>Treatment</h3>
+            <p class="srv-bn">Symptoms, Photo &amp; Voice</p>
+            <small>Submit detailed case notes, photos, and voice recordings directly to the clinic.</small>
+            <span class="card-cta">Open Treatment Form →</span>
+          </div>
+          <div class="service-card srv-teal clickable-card" data-service="care" role="button" tabindex="0">
+            <div class="srv-icon">🌱</div>
+            <h3>Animal Care</h3>
+            <p class="srv-bn">Husbandry &amp; Welfare</p>
+            <small>Daily care guidelines for cattle, goats, dogs, cats, and birds.</small>
+            <span class="card-cta">Search Reference ↗</span>
+          </div>
+          <div class="service-card srv-amber clickable-card" data-service="nutrition" role="button" tabindex="0">
+            <div class="srv-icon">🌾</div>
+            <h3>Nutrition</h3>
+            <p class="srv-bn">Diet &amp; Rationing</p>
+            <small>Balanced feeding guidance tailored by age, species, and body weight.</small>
+            <span class="card-cta">Search Reference ↗</span>
+          </div>
+          <div class="service-card srv-blue clickable-card" data-service="prevention" role="button" tabindex="0">
+            <div class="srv-icon">🛡️</div>
+            <h3>Prevention</h3>
+            <p class="srv-bn">Vaccines &amp; Deworming</p>
+            <small>Preventive schedules and biosecurity references.</small>
+            <span class="card-cta">Search Reference ↗</span>
+          </div>
+        </div>
+
+        <div class="dls-feature-row">
+          <div id="dlsNoticeCard" role="button" tabindex="0" class="service-card srv-forest dls-card clickable-card"
+            data-service="dls">
+            <div class="srv-icon">📢</div>
+            <div>
+              <h3>DLS Notice Board</h3>
+              <p class="srv-bn">Department of Livestock Services Updates</p>
+              <small>Browse notice categories and verify official circulars on the DLS portal.</small>
+            </div>
+            <span class="card-cta">Open Notice Board →</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="container section-block">
+        <div class="section-head">
+          <h2>Species We Support</h2>
+          <p>Dedicated care workflows for farm livestock and household animals</p>
+        </div>
+
+        <div class="animal-grid">
+          <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&amp;fit=crop&w=600&q=80"
+              alt="Cattle" />
+            <div class="animal-info">
+              <h4>Cattle &amp; Livestock</h4>
+              <p>Dairy cows, calves, and farm herd triage and nutrition</p>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&w=600&q=80"
+              alt="Dogs" />
+            <div class="animal-info">
+              <h4>Dogs</h4>
+              <p>Vaccination tracking, dermatology, and urgent triage</p>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&amp;fit=crop&w=600&q=80"
+              alt="Cats" />
+            <div class="animal-info">
+              <h4>Cats</h4>
+              <p>Appetite loss, fever, parasite control, and follow-ups</p>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&amp;fit=crop&w=600&q=80"
+              alt="Birds and poultry" />
+            <div class="animal-info">
+              <h4>Birds &amp; Poultry</h4>
+              <p>Preventive care, flock hygiene, and supplementation</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="container section-block">
+        <div class="contact-banner">
+          <div>
+            <h3>Emergency Notice</h3>
+            <p>For severe trauma or acute distress, visit the nearest veterinary clinic immediately instead of waiting
+              for online review.</p>
+          </div>
+          <button id="footerLoginBtn" type="button" class="btn btn-mint">Sign in with Google</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="patientView" class="container hidden">
+      <div class="dash-banner user-banner">
+        <div>
+          <h2>Patient Portal — Case Management</h2>
+          <p>Consultation: Sat–Thu (9 AM–1 PM, 4 PM–9 PM) · Fri (3 PM–8 PM). Use the <strong>☰</strong> drawer for
+            cases, profile, and prescriptions.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=300&q=70"
+          alt="Pet Care" />
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Cases</span>
+          <strong id="pTotalCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">Pending Review</span>
+          <strong id="pPendingCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-ok">
+          <span class="stat-label">Prescriptions Ready</span>
+          <strong id="pDoneCount" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div id="tabSubmitSection" class="card">
+        <div class="card-head flex-between">
+          <div>
+            <h3>Submit New Case</h3>
+            <span class="muted">Clear photos and concise voice notes help faster clinical triage</span>
+          </div>
+          <button type="button" id="openDrawerFromCardBtn" class="btn btn-secondary btn-sm">☰ Feature Menu</button>
+        </div>
+        <form id="caseForm" class="form-grid">
+          <label>Animal Name *
+            <input type="text" id="petName" required placeholder="e.g. Momo / Tommy / Lalu" />
+          </label>
+          <label>Species *
+            <select id="petType" required>
+              <option value="Cat">Cat</option>
+              <option value="Dog">Dog</option>
+              <option value="Cattle">Cattle</option>
+              <option value="Goat/Sheep">Goat / Sheep</option>
+              <option value="Bird/Poultry">Bird / Poultry</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Age
+            <input type="text" id="petAge" placeholder="e.g. 2 years / 6 months" />
+          </label>
+          <label>Weight
+            <input type="text" id="petWeight" placeholder="e.g. 25 kg" />
+          </label>
+          <label class="full">Urgency
+            <select id="urgencyLevel">
+              <option value="normal">Normal</option>
+              <option value="urgent">Urgent</option>
+              <option value="emergency">Emergency</option>
+            </select>
+          </label>
+          <label class="full">Clinical History &amp; Symptoms *
+            <textarea id="problemText" rows="3" required
+              placeholder="Describe symptoms, onset, appetite, hydration, and prior meds..."></textarea>
+          </label>
+
+          <label class="full">Attach Photo (Optional, JPG/PNG/WEBP)
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" />
+            <small id="photoStatus" class="muted">No photo selected</small>
+            <div id="photoPreviewWrap" class="preview-wrap hidden">
+              <img id="photoPreview" alt="Selected animal preview" />
+              <button id="clearPhotoBtn" type="button" class="btn btn-secondary btn-sm">Remove Photo</button>
+            </div>
+          </label>
+
+          <div class="full voice-panel">
+            <div class="flex-between">
+              <strong>Voice Note (Optional)</strong>
+              <div class="voice-controls">
+                <button id="dashRecBtn" type="button" class="btn btn-secondary btn-sm">Start Recording</button>
+                <button id="dashStopBtn" type="button" class="btn btn-secondary btn-sm" disabled>Stop</button>
+                <button id="dashClearVoiceBtn" type="button" class="btn btn-secondary btn-sm hidden">Clear
+                  Voice</button>
+              </div>
+            </div>
+            <small id="dashVoiceStatus" class="muted">Record a short audio note describing the animal's
+              condition</small>
+            <audio id="dashVoiceAudio" controls class="hidden" style="width:100%;margin-top:6px;"></audio>
+          </div>
+
+          <div class="full flex-between">
+            <button id="submitCaseBtn" type="submit" class="btn btn-primary">Submit Case</button>
+            <span id="formFeedback" class="feedback"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="tabCasesSection" class="card hidden">
+        <div class="card-head flex-between">
+          <h3>My Cases</h3>
+          <select id="patientFilter" class="filter-select">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="prescribed">Prescribed</option>
+          </select>
+        </div>
+        <div id="patientCasesList" class="cases-list"></div>
+      </div>
+
+      <div id="tabPrescriptionsSection" class="card hidden">
+        <div class="card-head">
+          <h3>Prescriptions &amp; PDF Export</h3>
+          <span class="muted">Review issued prescriptions and download A4 PDF copies</span>
+        </div>
+        <div id="patientPrescriptionsList" class="cases-list"></div>
+      </div>
+
+      <div id="tabDoctorSection" class="card hidden">
+        <div class="card-head flex-between">
+          <div>
+            <h3>Doctor &amp; Clinic Details</h3>
+            <span class="muted">Live consultation hours, contact info, and prescription verification</span>
+          </div>
+          <button type="button" id="openDoctorModalBtn" class="btn btn-secondary btn-sm">Open Card</button>
+        </div>
+        <div id="doctorDetailsBody" class="doctor-info-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="doctorInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 560px;">
+      <div class="modal-header">
+        <div>
+          <h3>Doctor &amp; Clinic Details</h3>
+          <p class="muted">Live synchronized practitioner profile</p>
+        </div>
+        <button id="closeDoctorModalBtn" type="button" class="btn btn-icon" aria-label="Close">✕</button>
+      </div>
+      <div id="doctorModalBody" class="doctor-info-grid"></div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <div>
+          <h3>My Profile</h3>
+          <p class="muted">Update your name, phone number, area, and avatar</p>
+        </div>
+        <button id="closeProfileBtn" type="button" class="btn btn-icon" aria-label="Close">✕</button>
+      </div>
+
+      <form id="profileForm" class="form-grid">
+        <label class="full">Full Name *
+          <input type="text" id="profName" required placeholder="e.g. Turjo Mondal" />
+        </label>
+        <label>Phone Number *
+          <input type="tel" id="profPhone" required placeholder="e.g. 017XXXXXXXX" />
+        </label>
+        <label>Area / Address *
+          <input type="text" id="profArea" required placeholder="e.g. Tejgaon, Dhaka" />
+        </label>
+        <label class="full">Profile Photo (JPG/PNG/WEBP)
+          <input type="file" id="profPhotoInput" accept="image/jpeg,image/png,image/webp" />
+          <small id="profPhotoStatus" class="muted">No new photo selected</small>
+          <div id="profPreviewWrap" class="preview-wrap hidden">
+            <img id="profPreviewImg" alt="Profile preview" />
+            <button id="clearProfPhotoBtn" type="button" class="btn btn-secondary btn-sm">Remove Photo</button>
+          </div>
+        </label>
+        <div class="full flex-between">
+          <button id="saveProfileBtn" type="submit" class="btn btn-primary">Save Profile</button>
+          <span id="profileFeedback" class="feedback"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="treatmentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Quick Treatment Submission</h3>
+          <p class="muted">Enter clinical details, attach a photo, and optionally record a voice note.</p>
+        </div>
+        <button id="closeTreatmentBtn" type="button" class="btn btn-icon" aria-label="Close">✕</button>
+      </div>
+
+      <form id="treatmentForm" class="form-grid">
+        <label>Species *
+          <select id="trPetType" required>
+            <option value="Cattle">Cattle</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Goat/Sheep">Goat / Sheep</option>
+            <option value="Bird/Poultry">Bird / Poultry</option>
+          </select>
+        </label>
+        <label>Animal Name *
+          <input type="text" id="trPetName" required placeholder="e.g. Lalu / Momo" />
+        </label>
+        <label>Age
+          <input type="text" id="trPetAge" placeholder="e.g. 3 years" />
+        </label>
+        <label>Weight
+          <input type="text" id="trPetWeight" placeholder="e.g. 120 kg" />
+        </label>
+        <label class="full">Urgency
+          <select id="trUrgency">
+            <option value="normal">Normal</option>
+            <option value="urgent">Urgent</option>
+            <option value="emergency">Emergency</option>
+          </select>
+        </label>
+        <label class="full">Symptoms &amp; Notes *
+          <textarea id="trDetails" rows="4" required
+            placeholder="Describe observed symptoms, fever, diarrhea, wounds, or duration..."></textarea>
+        </label>
+
+        <label class="full">Attach Photo (JPG/PNG/WEBP)
+          <input type="file" id="trPhotoInput" accept="image/jpeg,image/png,image/webp" />
+          <small id="trPhotoStatus" class="muted">No photo selected</small>
+          <div id="trPhotoPreviewWrap" class="preview-wrap hidden">
+            <img id="trPhotoPreview" alt="Treatment photo preview" />
+            <button id="trClearPhotoBtn" type="button" class="btn btn-secondary btn-sm">Remove Photo</button>
+          </div>
+        </label>
+
+        <div class="full voice-panel">
+          <div class="flex-between">
+            <strong>Voice Recording</strong>
+            <div class="voice-controls">
+              <button id="trRecBtn" type="button" class="btn btn-secondary btn-sm">Record Voice</button>
+              <button id="trStopBtn" type="button" class="btn btn-secondary btn-sm" disabled>Stop</button>
+              <button id="trClearVoiceBtn" type="button" class="btn btn-secondary btn-sm hidden">Clear Voice</button>
+            </div>
+          </div>
+          <small id="trVoiceStatus" class="muted">Record and preview audio before submitting</small>
+          <audio id="trVoiceAudio" controls class="hidden" style="width:100%;margin-top:6px;"></audio>
+        </div>
+
+        <div class="full flex-between">
+          <button id="trSubmitBtn" type="submit" class="btn btn-primary">Send to Doctor</button>
+          <span id="trFeedback" class="feedback"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="dlsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>DLS Notice Board</h3>
+          <p class="muted">Select a notice category (verify live circulars on the official portal)</p>
+        </div>
+        <button id="closeDlsBtn" type="button" class="btn btn-icon" aria-label="Close">✕</button>
+      </div>
+
+      <div class="cases-list" id="dlsNoticeList"></div>
+
+      <div class="flex-between" style="margin-top:16px;">
+        <span class="muted">Official updates:</span>
+        <a id="dlsExternalLink" href="https://dls.gov.bd/" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary">
+          Visit DLS Portal ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>

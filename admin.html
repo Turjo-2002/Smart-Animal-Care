@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asfiqur Rahman — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div id="adminBrandLogo" class="brand-logo">🩺</div>
+      <div>
+        <h1 class="brand">ASFIQUR RAHMAN</h1>
+        <p class="subtitle">ADMIN / PARA VETERINARIAN PANEL</p>
+      </div>
+    </div>
+    <div class="auth-area">
+      <button id="loginBtn" type="button" class="btn btn-primary">Doctor Google Sign-in</button>
+      <div id="userBadge" class="user-badge hidden">
+        <span id="rolePill" class="role-pill">Doctor</span>
+        <span id="userLabel" class="user-email"></span>
+      </div>
+
+      <div class="dots-menu-wrap">
+        <button id="adminDotsBtn" type="button" class="btn btn-icon" aria-label="More options"
+          aria-expanded="false">⋮</button>
+        <div id="adminDotsMenu" class="dots-menu hidden" role="menu">
+          <a href="index.html" class="dots-item" role="menuitem">Patient Portal</a>
+          <button id="themeToggle" type="button" class="dots-item" role="menuitem">Dark Theme</button>
+          <a href="#adminDoctorEditorCard" id="menuEditDoctorBtn" class="dots-item" role="menuitem">Edit Doctor
+            Details</a>
+          <a href="#adminActiveSection" class="dots-item" role="menuitem">Active Cases</a>
+          <a href="#adminDoneSection" class="dots-item" role="menuitem">Completed Cases</a>
+          <button id="logoutBtn" type="button" class="dots-item dots-danger hidden" role="menuitem">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="adminLoginPrompt" class="container" style="padding: 60px 20px; text-align: center;">
+      <div class="card" style="max-width: 480px; margin: 0 auto;">
+        <h3>Admin / Para Veterinarian Sign-in</h3>
+        <p class="muted" style="margin: 10px 0 20px;">
+          Sign in with an authorized Google account to review cases, reply to follow-ups, and issue PDF prescriptions.
+        </p>
+        <button id="heroLoginBtn" type="button" class="btn btn-primary">Sign in with Google</button>
+      </div>
+    </section>
+
+    <section id="doctorView" class="container hidden">
+      <div class="dash-banner admin-banner">
+        <div>
+          <h2>Admin Dashboard — Asfiqur Rahman</h2>
+          <p>Review active cases on the left and completed cases on the right. Delete completed cases or prescriptions
+            manually when needed.</p>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&amp;fit=crop&amp;w=300&amp;q=70"
+          alt="Admin Vet" />
+      </div>
+
+      <div class="stats-grid stats-4">
+        <div class="stat-card">
+          <span class="stat-label">Total Cases</span>
+          <strong id="dTotalCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">Pending Review</span>
+          <strong id="dPendingCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-danger">
+          <span class="stat-label">Emergency</span>
+          <strong id="dUrgentCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-ok">
+          <span class="stat-label">Completed</span>
+          <strong id="dDoneCount" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div id="adminDoctorEditorCard" class="card hidden">
+        <div class="card-head flex-between">
+          <div>
+            <h3>Doctor &amp; Clinic Profile Editor</h3>
+            <span class="muted">Changes sync live to the patient portal and generated PDFs</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="toggleDoctorEditorBtn" type="button" class="btn btn-secondary btn-sm">Close</button>
+            <button id="deleteDoctorProfileBtn" type="button" class="btn btn-sm hide-case-btn">Reset to Default</button>
+          </div>
+        </div>
+
+        <form id="doctorProfileForm" class="form-grid">
+          <label>Doctor Name *
+            <input type="text" id="docNameInput" required placeholder="Asfiqur Rahman" />
+          </label>
+          <label>Qualification *
+            <input type="text" id="docQualificationInput" required placeholder="Para Veterinarian" />
+          </label>
+          <label>Clinic Name *
+            <input type="text" id="docClinicInput" required placeholder="Smart Animal Care" />
+          </label>
+          <label>Phone Number *
+            <input type="text" id="docPhoneInput" required placeholder="01709119381" />
+          </label>
+          <label class="full">Address *
+            <input type="text" id="docAddressInput" required placeholder="Tejgaon, Dhaka, Bangladesh" />
+          </label>
+          <label>Saturday–Thursday Hours
+            <input type="text" id="docSatThuInput" placeholder="9 AM–1 PM, 4 PM–9 PM" />
+          </label>
+          <label>Friday Hours
+            <input type="text" id="docFriInput" placeholder="3 PM–8 PM" />
+          </label>
+          <label class="full">Signature Name
+            <input type="text" id="docSignatureInput" placeholder="Asfiqur Rahman" />
+          </label>
+          <label class="full">Profile Photo (JPG/PNG/WEBP)
+            <input type="file" id="docPhotoInput" accept="image/jpeg,image/png,image/webp" />
+            <small id="docPhotoStatus" class="muted">No new photo selected</small>
+            <div id="docPhotoPreviewWrap" class="preview-wrap hidden">
+              <img id="docPhotoPreviewImg" alt="Doctor preview" />
+              <button id="clearDocPhotoBtn" type="button" class="btn btn-secondary btn-sm">Remove Photo</button>
+            </div>
+          </label>
+          <div class="full flex-between">
+            <button id="saveDoctorProfileBtn" type="submit" class="btn btn-primary">Update Details</button>
+            <span id="docProfileFeedback" class="feedback"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="doctor-toolbar">
+          <h3>Search &amp; Filter</h3>
+          <div class="toolbar-controls">
+            <input type="text" id="doctorSearch" class="search-input"
+              placeholder="Search by animal, owner, or email..." />
+            <select id="doctorUrgencyFilter" class="filter-select">
+              <option value="all">All Urgency Levels</option>
+              <option value="urgent">Urgent / Emergency</option>
+              <option value="normal">Normal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-split-grid">
+          <div id="adminActiveSection">
+            <h3 class="section-subhead">Active Cases</h3>
+            <div id="doctorActiveCasesList" class="cases-list"></div>
+          </div>
+          <div id="adminDoneSection">
+            <h3 class="section-subhead">Completed Cases</h3>
+            <div id="doctorCompletedCasesList" class="cases-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
